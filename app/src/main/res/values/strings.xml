@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Logos Dual</string>
+    <string name="app_subtitle">AXIAL-LOGOS OMEGA</string>
+    <string name="nav_core">Core</string>
+    <string name="nav_geometry">Geometry</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_security">Security</string>
+    <string name="nav_domains">Domains</string>
+    <string name="nav_hub">Hub</string>
+    <string name="nav_ask_ai">Ask AI</string>
+    <string name="nav_export">Export</string>
+    <string name="tagline">Entropy is a choice. Coherence is a mathematical necessity.</string>
+</resources>

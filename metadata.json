@@ -1,0 +1,6 @@
+{
+  "name": "Logos Dual",
+  "description": "Complete English interactive platform for the Logos Dual and AXIAL-LOGOS OMEGA deterministic integer architecture (10^18 scale): gyroscopic engine, 9 geometric schematics, SDHM memory, append-only SHA-256 ledger, Logos Shield, V16-CYBER access control, CFA Inverse Coanda, Macro-Grid, Endro-Scan, and live boundary test suite.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

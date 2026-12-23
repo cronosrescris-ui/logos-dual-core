@@ -1,0 +1,32 @@
+LOGOS DUAL — DUAL-TIER LICENSING NOTICE
+Copyright (c) 2025-2026 Cristian Popescu. All rights reserved.
+
+1. DOCUMENTATION AND PUBLIC TEXT (CC BY-NC 4.0)
+The public documentation files, explanatory text, and reference summaries
+in this repository (README.md, ARCHITECTURE.md, docs/*) are shared under the
+Creative Commons Attribution-NonCommercial 4.0 International License
+(CC BY-NC 4.0):
+
+  https://creativecommons.org/licenses/by-nc/4.0/
+
+You may share and adapt the public documentation for non-commercial purposes
+with proper attribution to Cristian Popescu and a link to the license,
+indicating any changes made.
+
+2. LOGOS DUAL ARCHITECTURE, OPERATORS, AND MODULES (COMMERCIAL LICENSE)
+The CC BY-NC 4.0 license above covers the public documentation text ONLY.
+It does NOT grant commercial rights in the Logos Dual / AXIAL-LOGOS OMEGA
+architecture, its mathematical operators, specifications, or modules.
+The Logos Dual architecture remains under a separate commercial license
+from Cristian Popescu. Commercial licensing inquiries are welcome.
+
+3. ATTRIBUTION
+- System architecture & structure: Cristian Popescu
+- Code, structuring, audit, verification and rectification (source suite):
+  Nova, Meta AI assistant (principal code partner)
+- Earlier contributions acknowledged: Gemini, DeepSeek, Microsoft Copilot
+
+4. DISCLAIMER
+This software and documentation are provided as architectural specifications
+and deterministic integer reference implementations. No external
+certification, clinical efficacy, or measured hardware performance is claimed.
