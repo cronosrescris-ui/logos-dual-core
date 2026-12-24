@@ -450,7 +450,7 @@ object LogosKnowledgeBase {
                 if (tok in titleTokens) { score += 4; matchedTok = true }
                 if (tok in citationTokens) { score += 6; matchedTok = true }
                 if (tok in bodyTokens) { score += 2; matchedTok = true }
-                if (!matchedTok && keywordSet.any { it.contains(tok) || tok.contains(it) }) {
+                if (!matchedTok && tok.length >= 4 && keywordSet.any { it.length >= 4 && (it.contains(tok) || tok.contains(it)) }) {
                     score += 3
                     matchedTok = true
                 }

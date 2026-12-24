@@ -1,8 +1,8 @@
 package com.example.core
 
 import com.example.core.LogosConstants.sha256Hex
-import org.json.JSONArray
-import org.json.JSONObject
+
+
 
 /**
  * Deterministic canonical JSON and Markdown exporter for Logos Dual rules, constants,
@@ -36,9 +36,7 @@ object LogosExportBundle {
         val manifestRootSha256: String
     )
 
-    private fun jsonQuote(value: String): String = JSONObject.quote(value)
-
-    private fun buildConstantsJson(): String = buildString {
+    private fun jsonQuote(value: String): String = buildString { append(34.toChar()); for (ch in value) { if (ch.code == 34 || ch.code == 92) { append(92.toChar()); append(ch) } else if (ch.code == 10) { append(92.toChar()); append('n') } else if (ch.code == 13) { append(92.toChar()); append('r') } else if (ch.code == 9) { append(92.toChar()); append('t') } else if (ch.code < 0x20) { append(92.toChar()); append('u'); append(ch.code.toString(16).padStart(4, '0')) } else append(ch) }; append(34.toChar()) }; private fun buildConstantsJson(): String = buildString {
         append("[\n")
         LogosCatalog.constants.forEachIndexed { idx, c ->
             append("    {\"name\": ${jsonQuote(c.name)}, \"exact_value\": ${jsonQuote(c.exactValue)}, \"role\": ${jsonQuote(c.role)}, \"note\": ${jsonQuote(c.note)}}")
@@ -61,9 +59,9 @@ object LogosExportBundle {
     private fun buildControlTablesJson(): String = buildString {
         append("[\n")
         LogosKnowledgeBase.controlTables.forEachIndexed { idx, t ->
-            val cols = JSONArray(t.schemaColumns).toString()
-            val rowsArr = JSONArray()
-            for (row in t.rows) rowsArr.put(JSONArray(row))
+            val cols = t.schemaColumns.joinToString(prefix = "[", postfix = "]") { jsonQuote(it) }
+            val rowsArr = t.rows.joinToString(prefix = "[", postfix = "]") { row -> row.joinToString(prefix = "[", postfix = "]") { jsonQuote(it) } }
+            
             append("    {\"id\": ${jsonQuote(t.id)}, \"title\": ${jsonQuote(t.title)}, \"status\": ${jsonQuote(t.status)}, \"verified_in_sources\": ${if (t.verifiedInSources) 1 else 0}, \"source_ref\": ${jsonQuote(t.sourceRef)}, \"schema_columns\": $cols, \"rows\": $rowsArr, \"note\": ${jsonQuote(t.note)}}")
             if (idx < LogosKnowledgeBase.controlTables.lastIndex) append(",")
             append("\n")

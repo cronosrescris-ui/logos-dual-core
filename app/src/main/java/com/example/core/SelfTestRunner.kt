@@ -57,7 +57,7 @@ object SelfTestRunner {
         assertCheck("X12 Genesis", "Determinism identical replay", r1.signature == r2.signature && r1.shadowState == r2.shadowState)
 
         val sl = GenesisOps.sevenLines(listOf(10, 20, 30), 9)
-        assertCheck("X12 Genesis", "Seven lines zero-sum brake exact", sl.clockwise.toInt() == 660 && sl.counter.toInt() == 420 && sl.residual == ZERO)
+        assertCheck("X12 Genesis", "Seven lines zero-sum brake exact", sl.clockwise.divide(ONE).toInt() == 660 && sl.counter.divide(ONE).toInt() == 420 && sl.residual == ZERO)
         val v16 = GenesisOps.v16Collision(BigInteger.valueOf(11L))
         assertCheck("X12 Genesis", "V16 11^4 vs 10^4 diff 4641", v16.asym == ASYM_FOURTH && v16.sym == SYM_FOURTH && v16.force == 4641)
         val m33 = GenesisOps.mirror33(BigInteger.TEN)
@@ -88,7 +88,7 @@ object SelfTestRunner {
         val rad2 = GeometryEngines.radialAddress(2, 319)
         assertCheck("X11 Geometry", "Radial depth 2 mixed-radix top [4, 63]", rad2.components == listOf(4, 63) && rad2.capacity == 320L)
         assertCheck("X11 Geometry", "Node route loop closes on 0", GeometryEngines.nodeRoute(0, 10).last() == 0)
-        val plasma = GeometryEngines.PlasmaMagneticCoupler(ONE, BigInteger("872000000000000000")).resonance()
+        val plasma = GeometryEngines.PlasmaMagneticCoupler(ONE, BigInteger("87200000000000000")).resonance()
         assertCheck("X11 Geometry", "Plasma 4:6 coherence locked", plasma.coherenceLocked && plasma.ratioLabel == "4:6")
 
         // --- X4 Logos Shield ---
