@@ -303,7 +303,7 @@ object MemoryAndSecurityEngines {
             // Independent Path B: split PHI into high/low 10^9 halves
             val impactB = raw.subtract(raw.divide(O7).multiply(O7))
             val fixedB = impactB.multiply(BigInteger.valueOf(7L))
-            val dispersedB = fixedB.multiply(ONE).divide(O11)
+            val dispersedB = fixedB.divide(O11)
             val integratedB = dispersedB.subtract(dispersedB.divide(O8).multiply(O8))
             val mirroredB = O33.subtract(integratedB)
             val ten9 = BigInteger.valueOf(1_000_000_000L)
