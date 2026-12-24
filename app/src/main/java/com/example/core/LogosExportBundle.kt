@@ -36,11 +36,7 @@ object LogosExportBundle {
         val manifestRootSha256: String
     )
 
-    private fun jsonQuote(value: String): String = buildString { append('"'); for (ch in value) { when (ch) { '"' -> append("\\""); '\' -> append("\\"); '
-' -> append("\n"); '
-' -> append("\r"); '	' -> append("\t"); else -> if (ch.code < 0x20) append("\u%04x".format(ch.code)) else append(ch) } }; append('"') }
-
-    private fun buildConstantsJson(): String = buildString {
+    private fun jsonQuote(value: String): String = buildString { append(34.toChar()); for (ch in value) { if (ch.code == 34 || ch.code == 92) { append(92.toChar()); append(ch) } else if (ch.code == 10) { append(92.toChar()); append('n') } else if (ch.code == 13) { append(92.toChar()); append('r') } else if (ch.code == 9) { append(92.toChar()); append('t') } else if (ch.code < 0x20) { append(92.toChar()); append('u'); append(ch.code.toString(16).padStart(4, '0')) } else append(ch) }; append(34.toChar()) }; private fun buildConstantsJson(): String = buildString {
         append("[\n")
         LogosCatalog.constants.forEachIndexed { idx, c ->
             append("    {\"name\": ${jsonQuote(c.name)}, \"exact_value\": ${jsonQuote(c.exactValue)}, \"role\": ${jsonQuote(c.role)}, \"note\": ${jsonQuote(c.note)}}")
