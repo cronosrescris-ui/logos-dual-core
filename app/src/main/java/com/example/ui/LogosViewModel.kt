@@ -50,10 +50,10 @@ data class GeometryUiState(
     val plasmaFieldMilli: Int = 872,
     val plasmaPressureTenths: Int = 30,
     val plasmaResonance: GeometryEngines.PlasmaResonance = GeometryEngines.PlasmaMagneticCoupler(
-        ONE, BigInteger("872000000000000000")
+        ONE, BigInteger("87200000000000000")
     ).resonance(),
     val drawerState: GeometryEngines.DrawerState = GeometryEngines.PlasmaMagneticCoupler(
-        ONE, BigInteger("872000000000000000")
+        ONE, BigInteger("87200000000000000")
     ).drawerClosure(BigInteger.valueOf(3L).multiply(ONE), ONE),
     val dilationClass: Int = 4,
     val scaleFactor: Long = 10L
