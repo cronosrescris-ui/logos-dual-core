@@ -1,8 +1,8 @@
 package com.example.core
 
 import com.example.core.LogosConstants.sha256Hex
-import org.json.JSONArray
-import org.json.JSONObject
+
+
 
 /**
  * Deterministic canonical JSON and Markdown exporter for Logos Dual rules, constants,
@@ -36,7 +36,9 @@ object LogosExportBundle {
         val manifestRootSha256: String
     )
 
-    private fun jsonQuote(value: String): String = JSONObject.quote(value)
+    private fun jsonQuote(value: String): String = buildString { append('"'); for (ch in value) { when (ch) { '"' -> append("\\""); '\' -> append("\\"); '
+' -> append("\n"); '
+' -> append("\r"); '	' -> append("\t"); else -> if (ch.code < 0x20) append("\u%04x".format(ch.code)) else append(ch) } }; append('"') }
 
     private fun buildConstantsJson(): String = buildString {
         append("[\n")
@@ -61,9 +63,9 @@ object LogosExportBundle {
     private fun buildControlTablesJson(): String = buildString {
         append("[\n")
         LogosKnowledgeBase.controlTables.forEachIndexed { idx, t ->
-            val cols = JSONArray(t.schemaColumns).toString()
-            val rowsArr = JSONArray()
-            for (row in t.rows) rowsArr.put(JSONArray(row))
+            val cols = t.schemaColumns.joinToString(prefix = "[", postfix = "]") { jsonQuote(it) }
+            val rowsArr = t.rows.joinToString(prefix = "[", postfix = "]") { row -> row.joinToString(prefix = "[", postfix = "]") { jsonQuote(it) } }
+            
             append("    {\"id\": ${jsonQuote(t.id)}, \"title\": ${jsonQuote(t.title)}, \"status\": ${jsonQuote(t.status)}, \"verified_in_sources\": ${if (t.verifiedInSources) 1 else 0}, \"source_ref\": ${jsonQuote(t.sourceRef)}, \"schema_columns\": $cols, \"rows\": $rowsArr, \"note\": ${jsonQuote(t.note)}}")
             if (idx < LogosKnowledgeBase.controlTables.lastIndex) append(",")
             append("\n")
